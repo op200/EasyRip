@@ -334,7 +334,7 @@ def read_text(path: "Path") -> str:
     if data.startswith((codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)):
         return data.decode("utf-32")
 
-    log.warning("Can not find the BOM from {}. Defaulting to UTF-8", path)
+    log.warning('Can not find the BOM from "{}". Defaulting to UTF-8', path)
     return data.decode("utf-8")
 
 

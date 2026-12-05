@@ -33,7 +33,11 @@ def get_system_language() -> Lang_tag:
 
 
 def gettext(
-    input_val: str | tuple[str, Hashable] | Mapping[Lang_tag | str, str],
+    input_val: str
+    | tuple[str, Hashable]
+    | Mapping[Lang_tag, str]
+    | Mapping[Lang_tag | str, str]
+    | Mapping[str, str],
     *fmt_args: object,
     is_format: bool = True,
     lang_tag: Lang_tag | None = None,
@@ -114,3 +118,7 @@ class Mlang_exception(Exception):
             super().__init__(new_msg)
         else:
             super().__init__(*args)
+
+
+class Mlang_valueError(Mlang_exception, ValueError):
+    pass

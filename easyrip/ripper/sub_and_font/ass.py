@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Self
 
 from ...easyrip_log import log
-from ...easyrip_mlang import Mlang_exception
+from ...easyrip_mlang import Mlang_exception, gettext
 from ...utils import read_text, time_str_to_sec, uudecode_ssa, uuencode_ssa
 
 
@@ -732,16 +732,29 @@ class Ass:
                             if len(format_order) != 10:
                                 raise Ass_generate_error("Event Format len != 10")
 
-                            _old_fmt_log = "The ASS Events Format version too old: {}"
+                            _old_fmt_log = gettext(
+                                {
+                                    "en": "The ASS Events Format version too old: {}",
+                                    "zh-Hans-CN": "ASS Events Format 版本太旧: {}",
+                                }
+                            )
+                            _old_fmt_log_val = {
+                                "en": "It used '{old}' instead of '{new}'. '{old}' has been replaced with '{new}', which will result in irreversible info loss",
+                                "zh-Hans-CN": "它使用的是 '{old}' 而不是 '{new}'。已将 '{old}' 替换为 '{new}', 这将导致不可逆转的信息丢失",
+                            }
                             if "Marked" in formats_tuple:
                                 log.error(
                                     _old_fmt_log,
-                                    "It used 'Marked' instead of 'Layer'. 'Marked' has been replaced with 'Layer', which will result in irreversible info loss",
+                                    gettext(
+                                        _old_fmt_log_val, old="Marked", new="Layer"
+                                    ),
                                 )
                             if "Effects" in formats_tuple:
                                 log.error(
                                     _old_fmt_log,
-                                    "It used 'Effects' instead of 'Effect'. 'Effects' has been replaced with 'Effect', which will result in irreversible info loss",
+                                    gettext(
+                                        _old_fmt_log_val, old="Effects", new="Effect"
+                                    ),
                                 )
 
                             self.events.fmt_order = format_order

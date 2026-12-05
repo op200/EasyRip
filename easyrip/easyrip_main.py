@@ -1368,8 +1368,7 @@ def init(is_first_run: bool = False) -> None:
         del tools_dir_list
 
     # 设置语言
-    _sys_lang = get_system_language()
-    Global_lang_val.gettext_target_lang = _sys_lang
+    Global_lang_val.gettext_target_lang = get_system_language()
     if (_lang_config := config.get_user_profile(Config_key.language)) not in {
         "auto",
         None,
@@ -1390,7 +1389,7 @@ def init(is_first_run: bool = False) -> None:
             log.LogLevel, str(config.get_user_profile(Config_key.log_write_level))
         )
     except Exception as e:
-        log.error(f"{e!r} {e}", deep=True)
+        log.error(repr(e), deep=True)
 
     if is_first_run:
         # 设置启动目录

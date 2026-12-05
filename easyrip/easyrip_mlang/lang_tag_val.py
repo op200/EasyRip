@@ -1,5 +1,9 @@
 import enum
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ..easyrip_mlang import Lang_tag
 
 
 @dataclass(slots=True, init=False, eq=False)
@@ -87,6 +91,22 @@ class Lang_tag_language(enum.Enum):
         except KeyError:
             return cls.Unknown
 
+    def __bool__(self) -> bool:
+        return self != self.__class__.Unknown
+
+    def __sub__(self, other: "Lang_tag_script | Lang_tag_region") -> "Lang_tag":
+        from ..easyrip_mlang import Lang_tag
+
+        match other:
+            case Lang_tag_script():
+                return Lang_tag(language=self, script=other)
+
+            case Lang_tag_region():
+                return Lang_tag(language=self, region=other)
+
+            case _:
+                return NotImplemented
+
 
 class Lang_tag_script(enum.Enum):
     Unknown = Lang_tag_val(en_name="Unknown")
@@ -107,6 +127,9 @@ class Lang_tag_script(enum.Enum):
             return cls[name]
         except KeyError:
             return cls.Unknown
+
+    def __bool__(self) -> bool:
+        return self != self.__class__.Unknown
 
 
 class Lang_tag_region(enum.Enum):
@@ -129,7 +152,7 @@ class Lang_tag_region(enum.Enum):
     MO = Lang_tag_val(en_name="Macau SAR", local_name="澳門")
     HK = Lang_tag_val(en_name="Hong Kong SAR", local_name="香港")
     TW = Lang_tag_val(en_name="Taiwan", local_name="台灣")
-    CN = Lang_tag_val(en_name="China", local_name="中国大陆")
+    CN = Lang_tag_val(en_name="China", local_name="中国")
 
     @classmethod
     def _missing_(cls, value: object):
@@ -141,3 +164,6 @@ class Lang_tag_region(enum.Enum):
             return cls[name]
         except KeyError:
             return cls.Unknown
+
+    def __bool__(self) -> bool:
+        return self != self.__class__.Unknown

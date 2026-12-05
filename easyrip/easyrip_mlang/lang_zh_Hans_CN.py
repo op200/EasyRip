@@ -233,14 +233,13 @@ LANG_MAP: Lang_map = {
         "例如 -p subset 或 -p copy"
     ),
     # region utils
-    "Can not find the BOM from {}. Defaulting to UTF-8": "在 {} 中无法找到 BOM。默认 UTF-8",
+    'Can not find the BOM from "{}". Defaulting to UTF-8': '在 "{}" 中无法找到 BOM。默认 UTF-8',
     # region main
     "Check env...": "检测环境中...",
     "{} has new version ({} -> {}). Suggest upgrading it: {}": "检测到 {} 有新版本 ({} -> {})。建议更新: {}",
     "{} not found, download it: {}": "没找到 {}, 在此下载: {}",
     "flac ver ({}) must >= 1.5.0": "flac 版本 ({}) 必须 >= 1.5.0",
     "Total:": "总计:",
-    # "The MediaInfo must be CLI ver": "MediaInfo 必须是 CLI 版本",
     "Easy Rip command": "Easy Rip 命令",
     "Stop run and clear Ripper list": "终止执行并清空 Ripper list",
     "Manually stop run and clear Ripper list": "手动终止执行并清空 Ripper list",
@@ -339,6 +338,9 @@ LANG_MAP: Lang_map = {
     'Start translating file "{}"': '开始翻译文件 "{}"',
     "Successfully translated: {}": "翻译完成: {}",
     "{num} file{s} in total": "总共 {num} 个文件",
+    "Language {} is duplicated": "Language {} 重复",
+    "Unable to identify the tag string '{}'": "无法识别标签字符串 '{}'",
+    "The input language tag string format is illegal": "传入的语言标签字符串格式非法",
     # region 通用
     "Run {} failed": "执行 {} 失败",
     "Unknown error": "未知错误",

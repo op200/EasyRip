@@ -427,7 +427,7 @@ class TestLanguageAndCommandMetadata(unittest.TestCase):
         self.assertIsNone(Lang_tag.from_str("en").match((hans_cn,)))
         self.assertEqual(
             Global_lang_val.language_tag_to_local_str("zh-Hans-CN"),
-            "中文-简体-中国大陆",
+            "中文-简体-中国",
         )
         self.assertEqual(
             gettext({"en": "English", "zh-Hans-CN": "中文"}, lang_tag=hans_cn), "中文"

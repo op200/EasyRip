@@ -116,19 +116,47 @@ class Lang_tag:
     def __hash__(self) -> int:
         return hash((self.language, self.script, self.region))
 
+    def __sub__(self, other: "Lang_tag.Script | Lang_tag.Region | str") -> Self:
+        from ..easyrip_mlang import Mlang_valueError
+
+        match other:
+            case self.__class__.Script():
+                if self.script:
+                    raise Mlang_valueError("Language {} is duplicated", "script")
+                return self.__class__(
+                    language=self.language, script=other, region=self.region
+                )
+
+            case self.__class__.Region():
+                if self.region:
+                    raise Mlang_valueError("Language {} is duplicated", "region")
+                return self.__class__(
+                    language=self.language, script=self.script, region=other
+                )
+
+            case str():
+                if tag := self.__class__.Script.from_name(
+                    other
+                ) or self.__class__.Region.from_name(other):
+                    return self - tag
+                raise Mlang_valueError("Unable to identify the tag string '{}'", other)
+
+            case _:
+                return NotImplemented
+
 
 class Global_lang_val:
     gettext_target_lang: Lang_tag = Lang_tag()
 
     @staticmethod
     def language_tag_to_local_str(language_tag: str) -> str:
-        from ..easyrip_mlang import gettext
+        from ..easyrip_mlang import Mlang_exception
 
         tag_list = language_tag.split("-")
         tag_list_len = len(tag_list)
 
         if tag_list_len == 0:
-            raise Exception(gettext("The input language tag string format is illegal"))
+            raise Mlang_exception("The input language tag string format is illegal")
 
         res_str_list: list[str] = [
             _local_name
